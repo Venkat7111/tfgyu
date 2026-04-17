@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venkatasai Merugu — AI Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky: #5b8fc4;
+        --lavender: #c9b8e8;
+        --lilac-bottom: #e8bcc4;
+        --text: #ffffff;
+        --toggle-off: #9aa3b2;
+        --toggle-on: #7c6cf0;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: var(--text);
+        background: linear-gradient(
+          135deg,
+          #5b8fc4 0%,
+          #6ba8c8 18%,
+          #7ab5d1 35%,
+          #9fb3d5 50%,
+          #c9b8e8 68%,
+          #ddbdd4 85%,
+          #e8bcc4 100%
+        );
+        position: relative;
+      }
+      
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          transparent 0%,
+          rgba(125, 211, 209, 0.4) 22%,
+          transparent 45%
+        );
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.8;
+      }
+
+      .bg-marquee {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+        display: none;
+      }
+
+      .bg-marquee-clip {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        overflow: hidden;
+      }
+
+      .bg-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: bg-marquee-scroll-right 95s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes bg-marquee-scroll-right {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-marquee-track {
+          animation: none;
+          transform: translateX(-12%);
+        }
+
+        body:not(.interactive-on) .scene-float {
+          animation: none;
+        }
+      }
+
+      .bg-marquee-text {
+        flex-shrink: 0;
+        font-family: "Barlow Condensed", "DM Sans", sans-serif;
+        font-size: clamp(3.75rem, 16vw, 11rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.15);
+        white-space: nowrap;
+        padding-right: 3rem;
+      }
+
+      .page {
+        position: relative;
+        z-index: 2;
+        height: 100dvh;
+        max-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: clamp(0.45rem, 1.4vh, 0.85rem) clamp(0.5rem, 2.5vw, 1.25rem)
+          clamp(3.25rem, 7vh, 4rem);
+        overflow: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      body.interactive-on .page {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      body.interactive-on .bg-marquee {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .hero-copy {
+        text-align: center;
+        max-width: 58rem;
+        margin: 0 0 clamp(0.35rem, 1.5vh, 0.85rem);
+        flex-shrink: 0;
+      }
+
+      .hero-copy .hi {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(0.9rem, 2vw, 1.3rem);
+        font-weight: 400;
+        margin: 0 0 0.15rem;
+        opacity: 0.96;
+        text-shadow: 0 2px 20px rgba(0, 60, 120, 0.12);
+      }
+
+      .hero-copy h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.35rem, 7.5vw, 5rem);
+        line-height: 1.05;
+        margin: 0 0 0.35rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45),
+          0 -2px 0 rgba(100, 140, 200, 0.28), 0 5px 0 rgba(200, 220, 255, 0.2),
+          0 18px 42px rgba(50, 80, 160, 0.38),
+          0 0 48px rgba(255, 255, 255, 0.1);
+      }
+
+      .hero-copy .role {
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: clamp(0.82rem, 1.65vw, 1.05rem);
+        font-weight: 500;
+        margin: 0;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.94;
+        line-height: 1.45;
+        max-width: 26em;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .scene-outer {
+        perspective: 1400px;
+        width: min(100vw, 1320px);
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        margin-top: clamp(0.2rem, 1.2vh, 0.65rem);
+        padding-bottom: 0;
+      }
+
+      .scene {
+        position: relative;
+        transform-style: preserve-3d;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      .scene-float {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        animation: hero-float 5.5s ease-in-out infinite;
+        transform-origin: 50% 90%;
+      }
+
+      @keyframes hero-float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-0.35deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(0.45deg);
+        }
+      }
+
+      .scene img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: min(78dvh, calc(100dvh - 6.75rem));
+        object-fit: contain;
+        object-position: center bottom;
+        filter: drop-shadow(0 36px 64px rgba(60, 80, 160, 0.34));
+        pointer-events: auto;
+        user-select: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+
+      .scene img:hover {
+        transform: scale(1.02);
+        filter: drop-shadow(0 36px 64px rgba(60, 80, 160, 0.5));
+      }
+
+      .controls {
+        position: fixed;
+        left: clamp(1rem, 3vw, 2rem);
+        bottom: clamp(1rem, 3vw, 2rem);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .controls .interactive-label {
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: clamp(0.88rem, 1.9vw, 1.02rem);
+        font-weight: 500;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      body.interactive-on .controls .interactive-label {
+        color: #f4f2ff;
+      }
+
+      .toggle {
+        position: relative;
+        width: 3.25rem;
+        height: 1.65rem;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #b8c0cc 0%, var(--toggle-off) 100%);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12),
+          0 4px 12px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: background 0.25s ease, box-shadow 0.25s ease;
+        flex-shrink: 0;
+      }
+
+      .toggle::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0.2rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #fff 0%, #e8ecf2 100%);
+        transform: translateY(-50%);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+        transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      body.interactive-on .toggle {
+        background: linear-gradient(180deg, #9b8ff5 0%, var(--toggle-on) 100%);
+        box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25),
+          0 4px 14px rgba(80, 60, 200, 0.35);
+      }
+
+      body.interactive-on .toggle::after {
+        left: 1.75rem;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* —— Compiler mode (reference-style) —— */
+      .compiler-shell {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: clamp(0.75rem, 3vw, 1.75rem) clamp(1rem, 4vw, 2.5rem)
+          clamp(5rem, 12vh, 6rem);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        overflow: hidden;
+      }
+
+      body.interactive-on .compiler-shell {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .compiler-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          transparent 42%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .compiler-shell::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        pointer-events: none;
+        z-index: 2;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+      }
+
+      .compiler-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: #000000;
+      }
+
+      .compiler-typo {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        margin-top: clamp(0.25rem, 2vh, 1.25rem);
+        flex-shrink: 0;
+      }
+
+      .compiler-typo .hello {
+        font-family: "Syne", "DM Sans", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.75rem, 12vw, 7.5rem);
+        line-height: 0.95;
+        margin: 0;
+        letter-spacing: -0.03em;
+        color: rgba(255, 255, 255, 0.42);
+        text-transform: none;
+      }
+
+      .compiler-typo .name-line {
+        font-family: "Syne", "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.75rem, 6.5vw, 4rem);
+        line-height: 1.05;
+        margin: 0.2rem 0 0;
+        letter-spacing: -0.02em;
+        color: rgba(255, 255, 255, 0.38);
+      }
+
+      .compiler-stage {
+        position: relative;
+        z-index: 3;
+        flex: 1;
+        min-height: 0;
+        width: min(100%, 720px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: clamp(0.5rem, 2vh, 1.25rem);
+      }
+
+      .compiler-monitor {
+        width: 100%;
+        max-width: 560px;
+        border-radius: 12px 12px 20px 20px;
+        background: linear-gradient(180deg, #2e3238 0%, #1a1d22 100%);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        padding: clamp(0.65rem, 2vw, 0.9rem) clamp(0.65rem, 2vw, 0.9rem) 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .compiler-monitor:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .compiler-bezel {
+        border-radius: 8px;
+        overflow: hidden;
+        background: #0d0f12;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        position: relative;
+      }
+
+      .compiler-bezel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+        opacity: 0.35;
+        mix-blend-mode: overlay;
+      }
+
+      .compiler-screen-top {
+        height: clamp(72px, 14vh, 120px);
+        background: linear-gradient(
+          105deg,
+          #6aa8b8 0%,
+          #9abccf 40%,
+          #d4b8cc 100%
+        );
+      }
+
+      .compiler-brand {
+        text-align: center;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+        padding: 0.45rem 0 0.35rem;
+      }
+
+      .compiler-terminal {
+        max-height: min(32dvh, 220px);
+        overflow: auto;
+        padding: 0.65rem 0.75rem 0.75rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: clamp(0.68rem, 1.45vw, 0.8rem);
+        line-height: 1.55;
+        color: #9fe7b8;
+        text-shadow: 0 0 12px rgba(100, 255, 160, 0.15);
+      }
+
+      .compiler-terminal .line {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .compiler-terminal .line.dim {
+        color: #7a9a8a;
+      }
+
+      .compiler-terminal .cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 1em;
+        background: #9fe7b8;
+        margin-left: 1px;
+        vertical-align: -0.12em;
+        animation: cursor-blink 0.95s step-end infinite;
+      }
+
+      @keyframes cursor-blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .compiler-marquee-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: clamp(3.5rem, 10vh, 5rem);
+        z-index: 3;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0.85;
+        display: none;
+      }
+
+      .compiler-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: bg-marquee-scroll-right 95s linear infinite;
+      }
+
+      .compiler-marquee-text {
+        flex-shrink: 0;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2rem, 8vw, 4rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.22);
+        white-space: nowrap;
+        padding-right: 2.5rem;
+      }
+
+      @media (max-width: 600px) {
+        .scene img {
+          max-height: min(64dvh, calc(100dvh - 8.5rem));
+        }
+
+        .bg-marquee-text {
+          font-size: clamp(2.75rem, 14vw, 6.5rem);
+          padding-right: 2rem;
+        }
+
+        .hero-copy .role {
+          letter-spacing: 0.1em;
+        }
+
+        .compiler-terminal {
+          max-height: 28dvh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-marquee" aria-hidden="true">
+      <div class="bg-marquee-clip">
+        <div class="bg-marquee-track">
+          <span class="bg-marquee-text">AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · </span><span class="bg-marquee-text">AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · </span>
+        </div>
+      </div>
+    </div>
+
+    <main class="page">
+      <header class="hero-copy">
+        <p class="hi">Hi, I'm</p>
+        <h1>Venkatasai Merugu</h1>
+        <p class="role">AI Engineer</p>
+      </header>
+
+      <div class="scene-outer">
+        <div class="scene" id="scene">
+          <div class="scene-float">
+            <img
+              id="mainImage"
+              src="image.png"
+              width="1920"
+              height="1026"
+              alt="3D clay-style computer desk scene"
+            />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div
+      class="compiler-shell"
+      id="compilerShell"
+      role="region"
+      aria-label="Compiler mode"
+      aria-hidden="true"
+    >
+      <div class="compiler-bg" aria-hidden="true"></div>
+      <div class="compiler-typo">
+        <p class="hello">Hello</p>
+        <p class="name-line">I'm Venkatasai Merugu</p>
+      </div>
+      <div class="compiler-stage">
+        <div class="compiler-monitor" id="compilerMonitor">
+          <div class="compiler-bezel">
+            <div class="compiler-screen-top" aria-hidden="true"></div>
+            <div class="compiler-brand">Neural workstation</div>
+            <div class="compiler-terminal" id="compilerOut" aria-live="polite">
+              <p class="line dim">// boot sequence…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compiler-marquee-wrap" aria-hidden="true">
+        <div class="compiler-marquee-track">
+          <span class="compiler-marquee-text">AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · </span><span class="compiler-marquee-text">AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · AI Engineer · </span>
+        </div>
+      </div>
+    </div>
+
+    <label class="controls">
+      <span class="interactive-label">Interactive Mode</span>
+      <input
+        type="checkbox"
+        id="interactive"
+        class="sr-only"
+        aria-controls="compilerShell"
+        aria-expanded="false"
+      />
+      <span class="toggle" role="presentation" aria-hidden="true"></span>
+    </label>
+
+    <script>
+      (function () {
+        const body = document.body;
+        const checkbox = document.getElementById("interactive");
+        const shell = document.getElementById("compilerShell");
+        const out = document.getElementById("compilerOut");
+        const mainImage = document.getElementById("mainImage");
+        const compilerMonitor = document.getElementById("compilerMonitor");
+
+        // Click handlers for portfolio links
+        mainImage.addEventListener("click", function () {
+          window.open("https://portfolio-1-livid-seven.vercel.app/", "_self");
+        });
+
+        compilerMonitor.addEventListener("click", function () {
+          window.open("https://sai121.pages.dev/", "_self");
+        });
+
+        const compileLines = [
+          "[init] workspace: ~/portfolio · ok",
+          "[load] models.config … resolved (4 modules)",
+          "[graph] building inference DAG … 128 nodes",
+          "[compile] torch.compile(mode='reduce-overhead') …",
+          "[cuda] device=auto · batch=8 · dtype=bfloat16",
+          "[opt] kernel fusion + memory planner … pass",
+          "[bench] warmup 3/3 · p50=4.2ms p99=6.1ms",
+          "[lint] static checks … 0 issues",
+          "[pack] artifact bundle → dist/neural-ui.tar.zst",
+          "[done] ready — compiler mode steady ✓",
+        ];
+
+        let compileTimer = null;
+        let lineIndex = 0;
+
+        function setCompiler(on) {
+          body.classList.toggle("interactive-on", on);
+          checkbox.checked = on;
+          checkbox.setAttribute("aria-expanded", on ? "true" : "false");
+          shell.setAttribute("aria-hidden", on ? "false" : "true");
+          if (on) {
+            startCompiler();
+          } else {
+            stopCompiler();
+          }
+        }
+
+        function resetTerminal() {
+          out.innerHTML =
+            '<p class="line dim">// boot sequence…</p><p class="line" id="compilerCursorLine"></p>';
+        }
+
+        function appendLine(text, dim) {
+          const p = document.createElement("p");
+          p.className = "line" + (dim ? " dim" : "");
+          p.textContent = text;
+          const cursorLine = document.getElementById("compilerCursorLine");
+          if (cursorLine && cursorLine.parentNode) {
+            cursorLine.parentNode.insertBefore(p, cursorLine);
+          } else {
+            out.appendChild(p);
+          }
+          out.scrollTop = out.scrollHeight;
+        }
+
+        function tickCompiler() {
+          if (lineIndex >= compileLines.length) {
+            clearInterval(compileTimer);
+            compileTimer = null;
+            const cursorLine = document.getElementById("compilerCursorLine");
+            if (cursorLine) {
+              cursorLine.textContent = "> ";
+              const c = document.createElement("span");
+              c.className = "cursor";
+              c.setAttribute("aria-hidden", "true");
+              cursorLine.appendChild(c);
+            }
+            return;
+          }
+          appendLine(compileLines[lineIndex], false);
+          lineIndex += 1;
+        }
+
+        function startCompiler() {
+          stopCompiler();
+          lineIndex = 0;
+          resetTerminal();
+          compileTimer = window.setInterval(tickCompiler, 420);
+          tickCompiler();
+        }
+
+        function stopCompiler() {
+          if (compileTimer) {
+            clearInterval(compileTimer);
+            compileTimer = null;
+          }
+        }
+
+        checkbox.addEventListener("change", function () {
+          setCompiler(checkbox.checked);
+        });
+      })();
+    </script>
+  </body>
+</html>
